@@ -1,0 +1,2620 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Estate AI | House Price Prediction</title>
+
+
+    <style>
+
+        /* =====================================================
+           GLOBAL
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
+        }
+
+
+        :root {
+
+            --primary: #6c63ff;
+
+            --primary-dark: #5148e8;
+
+            --dark: #17172b;
+
+            --text: #25253d;
+
+            --muted: #77778d;
+
+            --background: #f6f6fb;
+
+            --white: #ffffff;
+
+            --border: #e7e7ef;
+
+            --light-purple: #f1efff;
+
+        }
+
+
+        body {
+
+            background: var(--background);
+
+            color: var(--text);
+
+            min-height: 100vh;
+
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar {
+
+            height: 72px;
+
+            background: white;
+
+            border-bottom:
+                1px solid var(--border);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+        }
+
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+            font-size: 21px;
+
+            font-weight: 800;
+
+            color: var(--dark);
+
+        }
+
+
+        .logo span {
+
+            color: var(--primary);
+
+        }
+
+
+        /* =====================================================
+           PROFESSIONAL HOUSE LOGO
+        ===================================================== */
+
+        .logo-icon {
+
+            width: 44px;
+
+            height: 44px;
+
+            position: relative;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--primary-dark)
+                );
+
+            overflow: hidden;
+
+            box-shadow:
+                0 7px 18px
+                rgba(108,99,255,.22);
+
+        }
+
+
+        /* Roof */
+
+        .roof {
+
+            position: absolute;
+
+            width: 23px;
+
+            height: 23px;
+
+            background: white;
+
+            transform: rotate(45deg);
+
+            top: 6px;
+
+            left: 10.5px;
+
+            border-radius: 3px;
+
+        }
+
+
+        /* House body */
+
+        .house-body {
+
+            position: absolute;
+
+            width: 26px;
+
+            height: 20px;
+
+            background: white;
+
+            bottom: 7px;
+
+            left: 9px;
+
+            border-radius: 2px;
+
+        }
+
+
+        /* Door */
+
+        .door {
+
+            position: absolute;
+
+            width: 7px;
+
+            height: 11px;
+
+            background: var(--primary);
+
+            bottom: 7px;
+
+            left: 18.5px;
+
+            border-radius:
+                2px 2px 0 0;
+
+        }
+
+
+        /* Windows */
+
+        .window {
+
+            position: absolute;
+
+            width: 5px;
+
+            height: 5px;
+
+            background: var(--primary);
+
+            bottom: 17px;
+
+            border-radius: 1px;
+
+        }
+
+
+        .window-left {
+
+            left: 13px;
+
+        }
+
+
+        .window-right {
+
+            right: 13px;
+
+        }
+
+
+        .nav-badge {
+
+            background: var(--light-purple);
+
+            color: var(--primary);
+
+            padding:
+                8px 15px;
+
+            border-radius: 30px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+
+            width: 92%;
+
+            max-width: 1250px;
+
+            margin:
+                32px auto 0;
+
+            min-height: 315px;
+
+            border-radius: 30px;
+
+            background:
+
+                linear-gradient(
+                    90deg,
+                    rgba(18,18,40,.97),
+                    rgba(42,40,82,.72)
+                ),
+
+                url(
+                    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80"
+                );
+
+            background-size: cover;
+
+            background-position: center;
+
+            display: flex;
+
+            align-items: center;
+
+            padding: 55px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 20px 50px
+                rgba(20,20,50,.12);
+
+        }
+
+
+        .hero-content {
+
+            max-width: 650px;
+
+            color: white;
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+
+        .hero-tag {
+
+            display: inline-block;
+
+            background:
+                rgba(255,255,255,.12);
+
+            border:
+                1px solid
+                rgba(255,255,255,.18);
+
+            padding:
+                8px 15px;
+
+            border-radius: 30px;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            letter-spacing: .5px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .hero h1 {
+
+            font-size: 43px;
+
+            line-height: 1.15;
+
+            margin-bottom: 16px;
+
+        }
+
+
+        .hero p {
+
+            color: #d9d8e8;
+
+            font-size: 15px;
+
+            line-height: 1.7;
+
+            max-width: 600px;
+
+        }
+
+
+        .hero-decoration {
+
+            position: absolute;
+
+            right: 70px;
+
+            bottom: -100px;
+
+            width: 300px;
+
+            height: 300px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(108,99,255,.28);
+
+            filter: blur(2px);
+
+        }
+
+
+        /* =====================================================
+           MAIN LAYOUT
+        ===================================================== */
+
+        .main {
+
+            width: 92%;
+
+            max-width: 1250px;
+
+            margin:
+                30px auto 60px;
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 330px;
+
+            gap: 25px;
+
+        }
+
+
+        /* =====================================================
+           FORM CARD
+        ===================================================== */
+
+        .form-card {
+
+            background: white;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius: 24px;
+
+            padding: 34px;
+
+            box-shadow:
+                0 12px 40px
+                rgba(30,30,60,.06);
+
+        }
+
+
+        .card-heading {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .card-heading h2 {
+
+            font-size: 23px;
+
+        }
+
+
+        .card-heading p {
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            margin-top: 5px;
+
+        }
+
+
+        .step {
+
+            background:
+                var(--light-purple);
+
+            color:
+                var(--primary);
+
+            padding:
+                8px 13px;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+        }
+
+
+        /* =====================================================
+           SECTIONS
+        ===================================================== */
+
+        .section {
+
+            margin-bottom: 32px;
+
+        }
+
+
+        .section-title {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .section-icon {
+
+            width: 37px;
+
+            height: 37px;
+
+            background:
+                var(--light-purple);
+
+            border-radius: 10px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 17px;
+
+        }
+
+
+        .section-title h3 {
+
+            font-size: 16px;
+
+        }
+
+
+        .section-title p {
+
+            font-size: 11px;
+
+            color:
+                var(--muted);
+
+            margin-top: 3px;
+
+        }
+
+
+        /* =====================================================
+           GRID
+        ===================================================== */
+
+        .grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+
+        }
+
+
+        /* =====================================================
+           INPUT FIELDS
+        ===================================================== */
+
+        .field {
+
+            position: relative;
+
+        }
+
+
+        .field label {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            color: #55556b;
+
+        }
+
+
+        .field input,
+
+        .field select {
+
+            width: 100%;
+
+            height: 49px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius: 11px;
+
+            padding:
+                0 14px;
+
+            background:
+                #fafafd;
+
+            color:
+                var(--text);
+
+            font-size: 13px;
+
+            outline: none;
+
+            transition:
+                .25s ease;
+
+        }
+
+
+        .field input:hover,
+
+        .field select:hover {
+
+            border-color:
+                #bcb8ff;
+
+        }
+
+
+        .field input:focus,
+
+        .field select:focus {
+
+            background: white;
+
+            border-color:
+                var(--primary);
+
+            box-shadow:
+                0 0 0 4px
+                rgba(108,99,255,.10);
+
+        }
+
+
+        .field input::placeholder {
+
+            color: #aaaabc;
+
+        }
+
+
+        /* =====================================================
+           CITY SEARCH
+        ===================================================== */
+
+        .city-search {
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .city-hint {
+
+            font-size: 10px;
+
+            color:
+                var(--muted);
+
+            margin-top: 5px;
+
+        }
+
+
+        /* =====================================================
+           DIVIDER
+        ===================================================== */
+
+        .divider {
+
+            height: 1px;
+
+            background:
+                var(--border);
+
+            margin:
+                32px 0;
+
+        }
+
+
+        /* =====================================================
+           BUTTON
+        ===================================================== */
+
+        .button-area {
+
+            margin-top: 30px;
+
+            display: flex;
+
+            justify-content:
+                flex-end;
+
+        }
+
+
+        .predict-btn {
+
+            min-width: 270px;
+
+            height: 54px;
+
+            border: none;
+
+            border-radius: 13px;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--primary-dark)
+                );
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 10px 25px
+                rgba(108,99,255,.28);
+
+            transition:
+                .25s ease;
+
+        }
+
+
+        .predict-btn:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 15px 30px
+                rgba(108,99,255,.38);
+
+        }
+
+
+        .predict-btn:disabled {
+
+            cursor:
+                not-allowed;
+
+            transform:
+                none;
+
+            opacity: .75;
+
+        }
+
+
+        /* =====================================================
+           SIDEBAR
+        ===================================================== */
+
+        .side {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 20px;
+
+        }
+
+
+        .info-card {
+
+            background: white;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius: 24px;
+
+            padding: 26px;
+
+            box-shadow:
+                0 12px 40px
+                rgba(30,30,60,.06);
+
+        }
+
+
+        .info-card h3 {
+
+            font-size: 17px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .feature {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            margin-bottom: 19px;
+
+        }
+
+
+        .feature:last-child {
+
+            margin-bottom: 0;
+
+        }
+
+
+        .feature-icon {
+
+            width: 42px;
+
+            height: 42px;
+
+            background:
+                var(--light-purple);
+
+            border-radius: 11px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 17px;
+
+        }
+
+
+        .feature strong {
+
+            display: block;
+
+            font-size: 13px;
+
+        }
+
+
+        .feature span {
+
+            display: block;
+
+            color:
+                var(--muted);
+
+            font-size: 11px;
+
+            margin-top: 3px;
+
+        }
+
+
+        /* =====================================================
+           HOW IT WORKS
+        ===================================================== */
+
+        .how-card {
+
+            background:
+
+                linear-gradient(
+                    145deg,
+                    #242144,
+                    #5148e8
+                );
+
+            color: white;
+
+            border-radius: 24px;
+
+            padding: 28px;
+
+            box-shadow:
+                0 15px 35px
+                rgba(81,72,232,.25);
+
+        }
+
+
+        .how-card .small {
+
+            font-size: 10px;
+
+            color:
+                #d6d3ff;
+
+            letter-spacing:
+                1.5px;
+
+            font-weight: 700;
+
+        }
+
+
+        .how-card h3 {
+
+            font-size: 27px;
+
+            margin-top: 12px;
+
+            line-height: 1.2;
+
+        }
+
+
+        .how-card p {
+
+            margin-top: 12px;
+
+            color:
+                #d8d6ed;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+
+        }
+
+
+        /* =====================================================
+           RESULT
+        ===================================================== */
+
+        .result-card {
+
+            margin-top: 30px;
+
+            background:
+
+                linear-gradient(
+                    145deg,
+                    #242144,
+                    #5148e8
+                );
+
+            color: white;
+
+            border-radius: 20px;
+
+            padding: 28px;
+
+            text-align: center;
+
+            box-shadow:
+                0 15px 35px
+                rgba(81,72,232,.25);
+
+        }
+
+
+        .result-label {
+
+            font-size: 11px;
+
+            text-transform:
+                uppercase;
+
+            letter-spacing:
+                1.5px;
+
+            color:
+                #d6d3ff;
+
+            font-weight: 700;
+
+        }
+
+
+        .result-title {
+
+            margin-top: 9px;
+
+            font-size: 22px;
+
+            font-weight: 700;
+
+        }
+
+
+        .result-description {
+
+            margin-top: 8px;
+
+            color:
+                #d8d6ed;
+
+            font-size: 12px;
+
+        }
+
+
+        .result-price {
+            margin-top: 20px;
+
+            padding: 16px;
+
+            border-radius: 13px;
+
+            background:
+                rgba(255,255,255,.12);
+
+            font-size: 26px;
+
+            font-weight: 800;
+
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+
+            text-align: center;
+
+            padding:
+                10px 20px 38px;
+
+            color:
+                var(--muted);
+
+            font-size: 12px;
+
+        }
+
+
+        .footer-brand {
+
+            font-size: 19px;
+
+            font-weight: 800;
+
+            color:
+                var(--dark);
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .footer-brand span {
+
+            color:
+                var(--primary);
+
+        }
+
+
+        footer p {
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .developed {
+
+            color:
+                #9999aa;
+
+            font-size: 12px;
+
+        }
+
+
+        .developed strong {
+
+            color:
+                var(--primary);
+
+            font-weight: 800;
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media(max-width: 1000px) {
+
+            .main {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+            .side {
+
+                display:
+                    grid;
+
+                grid-template-columns:
+                    1fr 1fr;
+
+            }
+
+        }
+
+
+        @media(max-width: 750px) {
+
+            .grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+            .hero {
+
+                padding:
+                    45px 35px;
+
+            }
+
+            .hero h1 {
+
+                font-size: 35px;
+
+            }
+
+        }
+
+
+        @media(max-width: 550px) {
+
+            .navbar {
+
+                padding:
+                    0 20px;
+
+            }
+
+            .nav-badge {
+
+                display:
+                    none;
+
+            }
+
+            .hero {
+
+                width: 95%;
+
+                margin-top:
+                    20px;
+
+                padding:
+                    38px 25px;
+
+                min-height:
+                    280px;
+
+            }
+
+            .hero h1 {
+
+                font-size:
+                    29px;
+
+            }
+
+            .hero p {
+
+                font-size:
+                    13px;
+
+            }
+
+            .main {
+
+                width:
+                    95%;
+
+            }
+
+            .form-card {
+
+                padding:
+                    23px 20px;
+
+            }
+
+            .grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+            .side {
+
+                display:
+                    flex;
+
+            }
+
+            .button-area {
+
+                justify-content:
+                    stretch;
+
+            }
+
+            .predict-btn {
+
+                width:
+                    100%;
+
+            }
+
+            .card-heading {
+
+                align-items:
+                    flex-start;
+
+            }
+
+            .step {
+
+                display:
+                    none;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar">
+
+
+    <div class="logo">
+
+
+        <div class="logo-icon">
+
+            <div class="roof"></div>
+
+            <div class="house-body"></div>
+
+            <div class="door"></div>
+
+            <div class="window window-left"></div>
+
+            <div class="window window-right"></div>
+
+        </div>
+
+
+        Estate<span>AI</span>
+
+
+    </div>
+
+
+    <div class="nav-badge">
+
+        Smart Property Analytics
+
+    </div>
+
+
+</nav>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+
+    <div class="hero-content">
+
+
+        <div class="hero-tag">
+
+            AI-POWERED PROPERTY ESTIMATION
+
+        </div>
+
+
+        <h1>
+
+            Welcome to Estate AI
+            House Price Predictor
+
+        </h1>
+
+
+        <p>
+
+            Estimate the value of a property using
+            machine learning. Enter the property
+            details below and get your prediction
+            instantly.
+
+        </p>
+
+
+    </div>
+
+
+    <div class="hero-decoration"></div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+
+    <!-- =================================================
+         FORM
+    ================================================== -->
+
+    <div class="form-card">
+
+
+        <div class="card-heading">
+
+
+            <div>
+
+                <h2>
+
+                    Property Information
+
+                </h2>
+
+
+                <p>
+
+                    Enter the details of your property
+
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                17 FEATURES
+
+            </div>
+
+
+        </div>
+
+
+
+        <form
+            action="/predict"
+            method="POST"
+            id="predictionForm"
+        >
+
+
+            <!-- =========================================
+                 PROPERTY DETAILS
+            ========================================== -->
+
+            <div class="section">
+
+
+                <div class="section-title">
+
+
+                    <div class="section-icon">
+
+                        🏡
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+
+                            Property Details
+
+                        </h3>
+
+
+                        <p>
+
+                            Basic information about the house
+
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="grid">
+
+
+                    <div class="field">
+
+                        <label>
+
+                            Bedrooms
+
+                        </label>
+
+                        <input
+                            type="number"
+                            name="bedrooms"
+                            placeholder="e.g. 3"
+                            min="0"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <div class="field">
+
+                        <label>
+
+                            Bathrooms
+
+                        </label>
+
+                        <input
+                            type="number"
+                            name="bathrooms"
+                            placeholder="e.g. 2"
+                            min="0"
+                            step="0.5"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <div class="field">
+
+                        <label>
+
+                            Living Area (sqft)
+
+                        </label>
+
+                        <input
+                            type="number"
+                            name="sqft_living"
+                            placeholder="e.g. 1800"
+                            min="0"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <div class="field">
+
+                        <label>
+
+                            Lot Area (sqft)
+
+                        </label>
+
+                        <input
+                            type="number"
+                            name="sqft_lot"
+                            placeholder="e.g. 5000"
+                            min="0"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <div class="field">
+
+                        <label>
+
+                            Floors
+
+                        </label>
+
+
+                        <input
+                                type = number
+                                name="floors"
+                                placeholder="e.g:1.5"
+                                required
+
+                        >
+
+                    </div>
+
+
+
+                    <div class="field">
+
+                        <label>
+
+                            Waterfront
+
+                        </label>
+
+                        <select
+                            name="waterfront"
+                            required
+                        >
+
+                            <option value="">
+
+                                Select
+
+                            </option>
+
+                            <option value="0">
+
+                                No
+
+                            </option>
+
+                            <option value="1">
+
+                                Yes
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <div class="field">
+
+                        <label>
+
+                            View Rating
+
+                        </label>
+
+                        <select
+                            name="view"
+                            required
+                        >
+
+                            <option value="">
+
+                                Select View
+
+                            </option>
+
+                            <option value="0">
+
+                                0 — No View
+
+                            </option>
+
+                            <option value="1">
+
+                                1 — Low
+
+                            </option>
+
+                            <option value="2">
+
+                                2 — Average
+
+                            </option>
+
+                            <option value="3">
+
+                                3 — Good
+
+                            </option>
+
+                            <option value="4">
+
+                                4 — Excellent
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <div class="field">
+
+                        <label>
+
+                            Condition
+
+                        </label>
+
+                        <select
+                            name="condition"
+                            required
+                        >
+
+                            <option value="">
+
+                                Select Condition
+
+                            </option>
+
+                            <option value="1">
+
+                                1 — Poor
+
+                            </option>
+
+                            <option value="2">
+
+                                2 — Fair
+
+                            </option>
+
+                            <option value="3">
+
+                                3 — Average
+
+                            </option>
+
+                            <option value="4">
+
+                                4 — Good
+
+                            </option>
+
+                            <option value="5">
+
+                                5 — Excellent
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <div class="field">
+
+                        <label>
+
+                            Above Ground Area
+
+                        </label>
+
+                        <input
+                            type="number"
+                            name="sqft_above"
+                            placeholder="e.g. 1600"
+                            min="0"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <div class="field">
+
+                        <label>
+
+                            Basement Area
+
+                        </label>
+
+                        <input
+                            type="number"
+                            name="sqft_basement"
+                            placeholder="e.g. 400"
+                            min="0"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <div class="field">
+
+                        <label>
+
+                            Year Built
+
+                        </label>
+
+                        <input
+                            type="number"
+                            name="yr_built"
+                            placeholder="e.g. 1995"
+                            min="1800"
+                            max="2026"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <div class="field">
+
+                        <label>
+
+                            Year Renovated
+
+                        </label>
+
+                        <input
+                            type="number"
+                            name="yr_renovated"
+                            placeholder="0 if never renovated"
+                            min="0"
+                            max="2026"
+                            required
+                        >
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="divider"></div>
+
+
+
+            <!-- =========================================
+                 LOCATION
+            ========================================== -->
+
+            <div class="section">
+
+
+                <div class="section-title">
+
+
+                    <div class="section-icon">
+
+                        📍
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+
+                            Location
+
+                        </h3>
+
+
+                        <p>
+
+                            Choose the property location
+
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="grid">
+
+
+                    <div class="field">
+
+                        <label>
+
+                            Search City
+
+                        </label>
+
+                        <input
+                            type="text"
+                            id="citySearch"
+                            class="city-search"
+                            placeholder="Type city name..."
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+
+                    <div class="field">
+
+                        <label>
+
+                            City
+
+                        </label>
+
+                        <select
+                            name="city"
+                            id="city"
+                            required
+                        >
+
+                            <option value="">
+
+                                Select City
+
+                            </option>
+
+                        </select>
+
+
+                        <div class="city-hint">
+
+                            Search above to filter cities
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="field">
+
+                        <label>
+
+                            Country
+
+                        </label>
+
+                        <select
+                            name="country"
+                            required
+                        >
+
+                            <option value="0">
+
+                                USA
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="divider"></div>
+
+
+
+            <!-- =========================================
+                 DATE
+            ========================================== -->
+
+            <div class="section">
+
+
+                <div class="section-title">
+
+
+                    <div class="section-icon">
+
+                        📅
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+
+                            Property Date
+
+                        </h3>
+
+
+                        <p>
+
+                            Enter the listing date
+
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="grid">
+
+
+                    <div class="field">
+
+                        <label>
+
+                            Day
+
+                        </label>
+
+                        <input
+                            type="number"
+                            name="day"
+                            placeholder="1 - 31"
+                            min="1"
+                            max="31"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <div class="field">
+
+                        <label>
+
+                            Month
+
+                        </label>
+
+                        <select
+                            name="month"
+                            required
+                        >
+
+                            <option value="">
+
+                                Select Month
+
+                            </option>
+
+                            <option value="1">
+
+                                January
+
+                            </option>
+
+                            <option value="2">
+
+                                February
+
+                            </option>
+
+                            <option value="3">
+
+                                March
+
+                            </option>
+
+                            <option value="4">
+
+                                April
+
+                            </option>
+
+                            <option value="5">
+
+                                May
+
+                            </option>
+
+                            <option value="6">
+
+                                June
+
+                            </option>
+
+                            <option value="7">
+
+                                July
+
+                            </option>
+
+                            <option value="8">
+
+                                August
+
+                            </option>
+
+                            <option value="9">
+
+                                September
+
+                            </option>
+
+                            <option value="10">
+
+                                October
+
+                            </option>
+
+                            <option value="11">
+
+                                November
+
+                            </option>
+
+                            <option value="12">
+
+                                December
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <div class="field">
+
+                        <label>
+
+                            Year
+
+                        </label>
+
+                        <input
+                            type="number"
+                            name="year"
+                            placeholder="e.g. 2014"
+                            min="1900"
+                            max="2026"
+                            required
+                        >
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =========================================
+                 BUTTON
+            ========================================== -->
+
+            <div class="button-area">
+
+
+                <button
+                    type="submit"
+                    class="predict-btn"
+                    id="predictButton"
+                >
+
+                    🔮 &nbsp;
+                    Estimate Property Price
+
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+
+        <!-- =========================================
+             PREDICTION RESULT
+        ========================================== -->
+
+        {% if prediction_text %}
+
+        <div class="result-card">
+
+
+            <div class="result-label">
+
+                Prediction Result
+
+            </div>
+
+
+            <div class="result-title">
+
+                Estimated Market Value
+
+            </div>
+
+
+            <div class="result-description">
+
+                Based on the property information
+                provided by you.
+
+            </div>
+
+
+            <div class="result-price">
+
+                {{ prediction_text }}$
+
+            </div>
+
+
+        </div>
+
+        {% endif %}
+
+
+    </div>
+
+
+
+    <!-- =================================================
+         SIDEBAR
+    ================================================== -->
+
+    <aside class="side">
+
+
+        <!-- FEATURES -->
+
+        <div class="info-card">
+
+
+            <h3>
+
+                Why use Estate AI?
+
+            </h3>
+
+
+
+            <div class="feature">
+
+
+                <div class="feature-icon">
+
+                    🤖
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+
+                        Machine Learning
+
+                    </strong>
+
+                    <span>
+
+                        Powered by your trained model
+
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="feature">
+
+
+                <div class="feature-icon">
+
+                    ⚡
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+
+                        Instant Prediction
+
+                    </strong>
+
+                    <span>
+
+                        Get your result in seconds
+
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="feature">
+
+
+                <div class="feature-icon">
+
+                    📊
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+
+                        17 Property Features
+
+                    </strong>
+
+                    <span>
+
+                        Detailed property analysis
+
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="feature">
+
+
+                <div class="feature-icon">
+
+                    🔒
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+
+                        Simple & Secure
+
+                    </strong>
+
+                    <span>
+
+                        Easy-to-use prediction interface
+
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- HOW IT WORKS -->
+
+        <div class="how-card">
+
+
+            <div class="small">
+
+                HOW IT WORKS
+
+            </div>
+
+
+            <h3>
+
+                Simple.<br>
+                Fast.<br>
+                Smart.
+
+            </h3>
+
+
+            <p>
+
+                Enter your property details,
+                choose the location and let the
+                machine learning model estimate
+                the property value.
+
+            </p>
+
+
+        </div>
+
+
+    </aside>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+<footer>
+
+    <div class="footer-brand">
+
+        Estate <span>AI</span>
+
+    </div>
+
+
+    <p>
+        House Price Prediction System
+        • Multiple Linear Regression
+
+    </p>
+
+
+    <div class="developed">
+
+        Developed by
+        <strong>Bandaru Rajesh</strong>
+
+    </div>
+
+
+</footer>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =====================================================
+   CITY MAPPING
+
+   IMPORTANT:
+   Replace these example values with the EXACT
+   city mapping used while training your model.
+===================================================== */
+
+
+const cityMap = {
+
+    "Seattle": 0,
+
+    "New York": 1,
+
+    "Los Angeles": 2,
+
+    "Chicago": 3,
+
+    "Houston": 4,
+
+    "Phoenix": 5,
+
+    "Philadelphia": 6,
+
+    "San Antonio": 7,
+
+    "San Diego": 8,
+
+    "Dallas": 9,
+
+    "San Jose": 10,
+
+    "Austin": 11,
+
+    "Jacksonville": 12,
+
+    "San Francisco": 13,
+
+    "Indianapolis": 14,
+
+    "Columbus": 15,
+
+    "Fort Worth": 16,
+
+    "Charlotte": 17,
+
+    "Detroit": 18,
+
+    "El Paso": 19,
+
+    "Memphis": 20,
+
+    "Boston": 21,
+
+    "Denver": 22,
+
+    "Washington": 23,
+
+    "Nashville": 24,
+
+    "Portland": 25,
+
+    "Oklahoma City": 26,
+
+    "Las Vegas": 27,
+
+    "Baltimore": 28,
+
+    "Louisville": 29
+
+};
+
+
+
+/* =====================================================
+   CITY ELEMENTS
+===================================================== */
+
+const citySelect =
+    document.getElementById("city");
+
+
+const citySearch =
+    document.getElementById("citySearch");
+
+
+
+/* =====================================================
+   LOAD CITIES
+===================================================== */
+
+function loadCities(searchText = "") {
+
+
+    citySelect.innerHTML =
+        '<option value="">Select City</option>';
+
+
+    Object.entries(cityMap)
+
+        .filter(([city]) =>
+
+            city
+                .toLowerCase()
+                .includes(
+                    searchText.toLowerCase()
+                )
+
+        )
+
+        .forEach(([city, code]) => {
+
+
+            const option =
+                document.createElement("option");
+
+
+            option.value =
+                code;
+
+
+            option.textContent =
+                city;
+
+
+            citySelect.appendChild(
+                option
+            );
+
+
+        });
+
+
+}
+
+
+
+/* Load cities when page opens */
+
+loadCities();
+
+
+
+/* =====================================================
+   SEARCH CITY DYNAMICALLY
+===================================================== */
+
+citySearch.addEventListener(
+    "input",
+    function () {
+
+        loadCities(
+            this.value
+        );
+
+    }
+);
+
+
+
+/* =====================================================
+   FORM SUBMISSION
+===================================================== */
+
+const form =
+    document.getElementById(
+        "predictionForm"
+    );
+
+
+const button =
+    document.getElementById(
+        "predictButton"
+    );
+
+
+
+form.addEventListener(
+    "submit",
+    function () {
+
+
+        button.innerHTML =
+            "⏳ &nbsp; Calculating Prediction...";
+
+
+        button.disabled =
+            true;
+
+
+    }
+);
+
+
+</script>
+
+
+</body>
+
+</html>
